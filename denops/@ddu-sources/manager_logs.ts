@@ -52,7 +52,7 @@ export class Source extends BaseSource<Params> {
 
           const logs = await args.denops.call(
             "luaeval",
-            `require("manager.core").logger:get_logs(_A)`,
+            `_G._ddu_source_manager_manager.logger:get_logs(_A)`,
             filterLevel,
           ) as LogEntry[];
 

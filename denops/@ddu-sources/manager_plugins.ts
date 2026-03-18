@@ -11,7 +11,6 @@ type Params = Record<never, never>;
 type PluginStatus = { status: "new" | "installing" | "installed" | "loaded" };
 
 export class Source extends BaseSource<Params> {
-
   override gather(args: {
     denops: Denops;
     options: DduOptions;
@@ -53,9 +52,10 @@ export class Source extends BaseSource<Params> {
 
         controller.enqueue(
           await tree(
-            await args.denops.eval(
-              `luaeval('require("manager.core").plugins')`,
-            ),
+            await args.denops.call(
+              "luaeval",
+              `_G._ddu_source_manager_manager.plugins`,
+            ) as Record<string, PluginStatus>,
           ),
         );
         controller.close();
